@@ -1,6 +1,6 @@
 // alpstuga-card: air quality card for an IKEA ALPSTUGA (Matter) — CO₂ on an arc gauge, PM2.5 / temperature /
 // humidity tiles, and a 24 h graph of whichever reading is selected (hover or drag on it for time and value).
-// Follows the Home Assistant theme; UI in English or Spanish, picked from the Home Assistant language.
+// Follows the Home Assistant theme; UI in English, Spanish or Polish, picked from the Home Assistant language.
 //
 // type: custom:alpstuga-card
 // name: Bedroom
@@ -10,7 +10,7 @@
 // humidity: sensor.alpstuga_air_quality_monitor_humidity
 // air_quality: sensor.alpstuga_air_quality_monitor_air_quality   (the monitor's own verdict, optional)
 // hours: 24
-// language: en | es   (optional, default: the Home Assistant language)
+// language: en | es | pl   (optional, default: the Home Assistant language)
 // Thresholds: co2_warn 1000, co2_alert 1400 ppm; pm25_warn 15, pm25_alert 35 µg/m³ (WHO 24 h guideline 15);
 // humidity comfort hum_low 40 – hum_high 60 %.
 const AC_VERSION = '1.3.2';
@@ -32,6 +32,13 @@ const AC_I18N = {
     good: 'Bien', ventilate: 'Ventilar', high: 'Alto', elevated: 'Elevado', humid: 'Húmedo', dry: 'Seco', comfort: 'Confort', nodata: 'Sin dato',
     temperature: 'Temperatura', humidity: 'Humedad', ago: (h) => `hace ${h} h`, now: 'ahora', nohistory: 'Sin historial todavía',
     min: 'mín', max: 'máx', yesterday: 'ayer',
+  },
+  pl: {
+    title: 'Jakość powietrza', air: (q) => `${q.charAt(0).toUpperCase()}${q.slice(1)} jakość`,
+    quality: { good: 'dobra', fair: 'zadowalająca', moderate: 'umiarkowana', poor: 'zła', very_poor: 'bardzo zła', extremely_poor: 'skrajnie zła' },
+    good: 'Dobrze', ventilate: 'Wywietrz', high: 'Wysokie', elevated: 'Podwyższone', humid: 'Wilgotno', dry: 'Sucho', comfort: 'Komfortowo', nodata: 'Brak danych',
+    temperature: 'Temperatura', humidity: 'Wilgotność', ago: (h) => `${h} h temu`, now: 'teraz', nohistory: 'Brak historii',
+    min: 'min', max: 'maks', yesterday: 'wczoraj',
   },
 };
 // Outdoor air is ~420 ppm: a CO₂ reading under this is a glitch (an ALPSTUGA sent 0 ppm once), left out of the
@@ -55,6 +62,14 @@ const AC_EDITOR_I18N = {
     co2_warn: 'CO₂: ventilar desde (ppm)', co2_alert: 'CO₂: alto desde (ppm)', co2_max: 'CO₂: final del arco (ppm)',
     pm25_warn: 'PM2.5: elevado desde (µg/m³)', pm25_alert: 'PM2.5: alto desde (µg/m³)', hum_low: 'Humedad: seco por debajo de (%)', hum_high: 'Humedad: húmedo por encima de (%)',
     default: (v) => `Por defecto: ${v}`, required: 'Obligatorio',
+  },
+  pl: {
+    name: 'Nazwa', co2: 'Czujnik CO₂', pm25: 'Czujnik PM2.5', temperature: 'Czujnik temperatury', humidity: 'Czujnik wilgotności',
+    air_quality: 'Czujnik jakości powietrza (ocena samego monitora)', hours: 'Liczba godzin na wykresie', language: 'Język',
+    auto: 'Automatycznie (język Home Assistanta)', thresholds: 'Progi',
+    co2_warn: 'CO₂: wietrzenie od (ppm)', co2_alert: 'CO₂: wysokie od (ppm)', co2_max: 'CO₂: koniec skali (ppm)',
+    pm25_warn: 'PM2.5: podwyższone od (µg/m³)', pm25_alert: 'PM2.5: wysokie od (µg/m³)', hum_low: 'Wilgotność: sucho poniżej (%)', hum_high: 'Wilgotność: wilgotno powyżej (%)',
+    default: (v) => `Domyślnie: ${v}`, required: 'Wymagane',
   },
 };
 
@@ -483,7 +498,7 @@ class AlpstugaCardEditor extends HTMLElement {
       {
         type: 'grid', name: '', schema: [
           { name: 'hours', selector: num(1, 168) },
-          { name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: t.auto }, { value: 'en', label: 'English' }, { value: 'es', label: 'Español' }] } } },
+          { name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: t.auto }, { value: 'en', label: 'English' }, { value: 'es', label: 'Español' }, { value: 'pl', label: 'Polski' }] } } },
         ],
       },
       {

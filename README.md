@@ -25,7 +25,7 @@ temperature and humidity entities; only CO₂ is required.
 - 👆 Hover or drag on the graph for the exact time and value; tap the graph title or the pill for Home Assistant's history dialog
 - 🧹 CO₂ readings under 300 ppm are treated as sensor glitches and left out of the graph (outdoor air is ~420 ppm)
 - 🌗 Follows Home Assistant's light/dark theme
-- 🌍 UI in English or Spanish, picked from your Home Assistant language
+- 🌍 UI in English, Spanish or Polish, picked from your Home Assistant language
 - 🔎 When added from the card picker, finds your ALPSTUGA's sensors on its own
 - 🎨 Visual editor — no YAML required
 
@@ -92,7 +92,7 @@ in for you.
 | `air_quality` | No | | The monitor's air quality sensor (Matter levels `good` … `extremely_poor`); without it the pill shows the CO₂ status |
 | `name` | No | `Air quality` | Title shown on the card |
 | `hours` | No | `24` | Hours of history in the graph |
-| `language` | No | Home Assistant's | `en`, `es`, or `auto` for Home Assistant's |
+| `language` | No | Home Assistant's | `en`, `es`, `pl`, or `auto` for Home Assistant's |
 | `co2_warn` / `co2_alert` | No | `1000` / `1400` | CO₂ levels (ppm) where it turns amber ("Ventilate") and red ("High") |
 | `co2_max` | No | `2000` | CO₂ at the end of the gauge |
 | `pm25_warn` / `pm25_alert` | No | `15` / `35` | PM2.5 levels (µg/m³) for amber and red; 15 is the WHO 24 h guideline |
