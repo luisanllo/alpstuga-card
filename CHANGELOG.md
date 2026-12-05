@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+- Polish UI (`language: pl`), picked automatically when Home Assistant is in
+  Polish.
+
 ### Changed
 - README: the card is now in the default HACS catalog (the Marketplace in
   Home Assistant 2026.11 and later), so installation leads with searching for
