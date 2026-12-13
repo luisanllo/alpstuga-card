@@ -98,6 +98,19 @@ in for you.
 | `pm25_warn` / `pm25_alert` | No | `15` / `35` | PM2.5 levels (µg/m³) for amber and red; 15 is the WHO 24 h guideline |
 | `hum_low` / `hum_high` | No | `40` / `60` | Humidity comfort range (%) |
 
+## Contributing
+
+This is a personal project, but bug reports and suggestions are welcome —
+open an [issue](https://github.com/luisanllo/alpstuga-card/issues) or a
+pull request.
+
+### Credits
+
+Contributions from [@Pelski](https://github.com/Pelski):
+
+- Polish translation
+  ([#1](https://github.com/luisanllo/alpstuga-card/pull/1)).
+
 ## License
 
 [MIT](LICENSE)

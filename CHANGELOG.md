@@ -4,11 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+- README: Contributing section, with credits for contributors.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
 - Polish UI (`language: pl`), picked automatically when Home Assistant is in
   Polish.
+
+Polish translation contributed by [@Pelski](https://github.com/Pelski) (#1).
 
 ### Changed
 - README: the card is now in the default HACS catalog (the Marketplace in
