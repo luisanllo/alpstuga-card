@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-13
+
 ### Added
 - Polish UI (`language: pl`), picked automatically when Home Assistant is in
   Polish.
